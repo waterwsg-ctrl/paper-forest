@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.openai/
+*.mp4
+*.mov
+*.wav
+/*.mp3
+/*.html
+/forest/
