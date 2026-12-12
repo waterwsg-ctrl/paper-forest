@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#687b59"><meta name="description" content="跟着小禾走进立体纸艺森林，帮一只迷路的萤火虫把光的暗号送过山坡。"><title>纸艺森林探险 · 林间来信</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%233e644a' d='M32 3L11 28h10L7 44h20v17h10V44h20L43 28h10z'/%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"><script type="importmap">{"imports":{"three":"./lib/three.module.js","papercraft/":"./"}}</script></head><body>
+<div id="loading"><div class="paper-tree"><i></i><i></i><i></i></div><p>正在展开一片森林</p><small>树木、蘑菇和小动物，正在各就各位</small></div><div id="error" hidden><h2>森林暂时没有展开</h2><p id="error-message">请用支持 WebGL 的 Chrome、Edge 或 Safari 打开。</p><button onclick="location.reload()">重新打开</button></div>
+<header><div class="brand"><svg viewBox="0 0 36 40" aria-hidden="true"><path d="M18 2 5 19h7L2 30h13v9h6v-9h13L24 19h7Z" fill="currentColor"/></svg><div>林间来信<small>A WALK IN PAPER</small></div></div><div class="tools"><button id="tour-toggle" aria-pressed="false" disabled>看故事</button><button id="voice" aria-label="关闭配音" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="waves" d="M15.5 8a6 6 0 0 1 0 8M18.4 5a10 10 0 0 1 0 14"/><path class="cross" d="m16 9 6 6m-6 0 6-6"/></svg></button><button id="lighting" aria-pressed="false">日光</button><button id="replay">重新展开</button><button id="help" aria-label="玩法与说明">?</button></div></header>
+<main id="welcome"><p class="eyebrow">林间来信 · 点点的暗号</p><h1>纸艺森林探险</h1><p class="intro">路牌上有一封小小的求助信。<br>帮迷路的萤火虫点点找到妈妈吧。</p><button id="tour" class="primary" disabled>森林正在展开…</button><p id="instructions">约 3 分 40 秒 · 角色配音 · 可自动漫游</p></main>
+<div id="guide" aria-live="polite"><span class="guide-icon">✦</span><span id="guide-text">小小的脚步，也能发现大大的世界。</span></div>
+<aside id="journal" aria-label="森林发现手册"><div class="journal-title">我的森林印记 <span id="count">0 / 3</span></div><div class="stamps"><div class="stamp" id="stamp-0"><svg viewBox="0 0 44 44"><path d="M18 23h8l2 15H16z" fill="currentColor"/><path d="M5 24C5 7 39 7 39 24Z" fill="currentColor"/><circle cx="16" cy="17" r="3" fill="var(--paper)"/><circle cx="28" cy="19" r="2.5" fill="var(--paper)"/></svg><span>红伞蘑菇</span></div><div class="stamp" id="stamp-1"><svg viewBox="0 0 44 44"><path d="M7 5 19 13h6L37 5l-3 24-12 10L10 29Z" fill="currentColor"/><path d="m10 22 12 10 12-10-4 12-8 5-8-5Z" fill="var(--paper)"/><circle cx="15" cy="22" r="2" fill="var(--paper)"/><circle cx="29" cy="22" r="2" fill="var(--paper)"/></svg><span>林间小狐</span></div><div class="stamp" id="stamp-2"><svg viewBox="0 0 44 44"><path d="m8 6 9 6h10l9-6-2 11q7 22-12 24Q3 39 10 17Z" fill="currentColor"/><circle cx="16" cy="21" r="6" fill="var(--paper)"/><circle cx="28" cy="21" r="6" fill="var(--paper)"/><circle cx="16" cy="21" r="2.5" fill="currentColor"/><circle cx="28" cy="21" r="2.5" fill="currentColor"/></svg><span>树桩猫头鹰</span></div></div></aside>
+<div id="stick" aria-label="拖动圆盘控制角色行走"><span id="knob"></span><small>拖动行走</small></div>
+<button id="bubble" hidden aria-live="polite" aria-atomic="true">
+  <svg id="paper" aria-hidden="true" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="stock" x1="0" x2=".24" y1="0" y2="1"><stop stop-color="#fffdf0"/><stop offset="1" stop-color="#fff3d4"/></linearGradient>
+      <filter id="flecks" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".64 .86" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45 0 0 0 0 .26 0 0 0 0 .08 0 0 0 .36 -.11"/></filter>
+      <pattern id="fibers" width="96" height="96" patternUnits="userSpaceOnUse">
+        <rect width="96" height="96" filter="url(#flecks)"/>
+        <path d="M6 52l6 1m22-46l3-1m16 54l2 2m22 24l6-2m-44-9l-4 2m51-51l-3 1M4 90l2-3m14-51l1-2" stroke="#9c6c3a" stroke-width=".8" opacity=".16"/>
+      </pattern>
+    </defs>
+    <path id="edge" fill="url(#stock)" stroke="#fff9e4" stroke-width="2" stroke-linejoin="round"/>
+    <path id="grain" fill="url(#fibers)"/>
+    <path id="seam" fill="none" stroke="#b8874d" stroke-width="1.15" stroke-dasharray="3 4" stroke-linecap="round" opacity=".63"/>
+  </svg>
+  <span class="nametag">
+    <strong id="speaker"></strong>
+    <svg class="cameo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><filter id="cutout" x="-20%" y="-20%" width="140%" height="140%">
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2.4" result="border"/>
+        <feFlood flood-color="#fff7db"/><feComposite in2="border" operator="in"/>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter></defs>
+      <g id="portrait" filter="url(#cutout)"></g>
+    </svg>
+  </span>
+  <span id="leaves" aria-hidden="true"></span>
+  <span id="words"></span>
+</button>
+<dialog id="help-dialog"><button class="close" data-close aria-label="关闭">×</button><p class="eyebrow">给森林里的小访客</p><h2>跟着一封信，走进森林</h2>
+<p>选“跟小禾出发”，小禾会自动沿着小路走。靠近路牌、路灯和森林朋友时，他会停下来聊天。每个角色都有自己的声音。轻点气泡可跳到下一句，右上角的喇叭可以开关配音。</p>
+<p>用方向键、W A S D 或左下角的圆盘自己走。拖动画面可以换角度。迷路时点“自动带路”，就能接着看。收齐三枚印记后，别忘了陪点点走完回家的路。</p>
+<p class="credits">纸艺、折叠、光影与行走系统：<a href="https://github.com/xikhar/papercraft" target="_blank" rel="noopener">Papercraft / Shikhar</a>（MIT）<br>森林场景与玩法为本次制作。Three.js（MIT）。</p></dialog>
+<dialog id="finish"><button class="close" data-close aria-label="关闭">×</button><p class="eyebrow">第二天清晨 · 木路牌上的回信</p>
+<svg class="seal" viewBox="0 0 100 62" aria-hidden="true"><rect x="10" y="4" width="80" height="53" rx="2" fill="#e8ca8f"/><path d="M10 57 50 24 90 57" fill="#f4dba7"/><path d="M10 4 50 38 90 4" fill="#ffefc9"/><circle cx="50" cy="33" r="10" fill="#bd5738"/><path d="M45 38Q43 28 56 27Q56 38 45 38" fill="#f6edc7"/></svg>
+<h2>小禾，早安！</h2><p>昨晚我和妈妈睡在同一片叶子上。<br>现在，林子里每一盏灯都会说<br>“我在这儿”了。<br>等你下次来，换我给你照路。<br>—— 点点</p>
+<button id="read-letter">重听回信</button><br><button id="again" class="primary">再看一遍</button><button id="keep-walking">留在森林</button></dialog>
+<script>addEventListener('error',e=>{document.getElementById('loading').hidden=true;document.getElementById('error').hidden=false;document.getElementById('error-message').textContent=e.message||'请刷新后再试';});</script><script type="module" src="scene.js"></script></body></html>
